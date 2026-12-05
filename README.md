@@ -181,6 +181,32 @@ GitHub: \[@roshnisalvi](https://github.com/roshnisalvi)
 
 
 Developed as a Django-based e-commerce project for learning and practical implementation.
+## 📸 Project Screenshots
+
+### 1. Home Page
+![Home Page](screenshots/Home.png)
+
+### 2. Product Listing
+![Products](screenshots/Product.png)
+
+### 3. Product Details
+![Product Details](screenshots/Product_details.png)
+
+### 4. Shopping Cart
+![Shopping Cart](screenshots/cart.png)
+
+### 5. Checkout
+![Checkout](screenshots/Checkout.png)
+
+### 6. My Orders
+![My Orders](screenshots/My_order.png)
+
+### 7. Wishlist
+![Wishlist](screenshots/My%20wishlist.png)
+
+### 8. Admin Dashboard
+![Admin Dashboard](screenshots/Admin.png)
+
 
 
 
