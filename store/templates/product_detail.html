@@ -50,10 +50,11 @@
     <h1>ShopZone - Product Details</h1>
 
     <div class="product-box">
-
-        {% if product.image %}
-            <img src="{{ product.image }}" alt="{{ product.name }}">
-        {% endif %}
+{% if product.image %}
+    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+{% else %}
+    <p>Product image not available.</p>
+{% endif %}
 
         <div class="details">
 
