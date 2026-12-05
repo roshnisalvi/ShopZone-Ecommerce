@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ product.name }} - ShopZone</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f3f3f3;
+            padding: 30px;
+        }
+
+        .product-box {
+            background: white;
+            padding: 30px;
+            display: flex;
+            gap: 40px;
+            border-radius: 10px;
+        }
+
+        .product-box img {
+            width: 300px;
+            height: 300px;
+            object-fit: contain;
+        }
+
+        .details {
+            flex: 1;
+        }
+
+        .price {
+            color: #b12704;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        button {
+            background: #ffd814;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>ShopZone - Product Details</h1>
+
+    <div class="product-box">
+
+        {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+        {% endif %}
+
+        <div class="details">
+
+            <h2>{{ product.name }}</h2>
+
+            <p class="price">₹{{ product.price }}</p>
+
+            <p><b>Category:</b> {{ product.category }}</p>
+
+            <p><b>Description:</b></p>
+            <p>{{ product.description }}</p>
+
+            <form method="POST"
+                  action="{% url 'add_to_cart' product.id %}">
+                {% csrf_token %}
+                <button type="submit">Add to Cart</button>
+            </form>
+            <br>
+
+        {% if user.is_authenticated %}
+
+            <form method="POST"
+                  action="{% url 'add_to_wishlist' product.id %}">
+              {% csrf_token %}
+              <button type="submit">❤️ Add to Wishlist</button>
+    </form>
+
+{% else %}
+
+    <p>
+        <a href="{% url 'login' %}">
+            Login to add Wishlist
+        </a>
+    </p>
+
+{% endif %}
+
+            <br>
+
+            <a href="{% url 'home' %}">← Continue Shopping</a>
+
+        </div>
+
+    </div>
+    <hr>
+
+<h2>Customer Reviews</h2>
+<h3>Write a Review</h3>
+
+{% if user.is_authenticated %}
+
+<form method="POST" action="{% url 'add_review' product.id %}">
+    {% csrf_token %}
+
+    <label>Rating:</label>
+
+    <select name="rating" required>
+        <option value="">Select Rating</option>
+        <option value="1">⭐ 1 Star</option>
+        <option value="2">⭐⭐ 2 Stars</option>
+        <option value="3">⭐⭐⭐ 3 Stars</option>
+        <option value="4">⭐⭐⭐⭐ 4 Stars</option>
+        <option value="5">⭐⭐⭐⭐⭐ 5 Stars</option>
+    </select>
+
+    <br><br>
+
+    <label>Your Comment:</label>
+
+    <textarea name="comment" required
+              placeholder="Write your review..."
+              rows="4"></textarea>
+
+    <br><br>
+
+    <button type="submit">Submit Review</button>
+
+</form>
+
+{% else %}
+
+<p>Please <a href="{% url 'login' %}">Login</a> to write a review.</p>
+
+{% endif %}
+
+{% for review in reviews %}
+
+    <div style="border:1px solid #ddd; padding:15px; margin:10px 0; border-radius:8px;">
+
+        <h4>{{ review.user.username }}</h4>
+
+        <p style="color:orange;">
+            {% for i in "12345" %}
+                {% if forloop.counter <= review.rating %}
+                    ★
+                {% else %}
+                    ☆
+                {% endif %}
+            {% endfor %}
+        </p>
+
+        <p>{{ review.comment }}</p>
+
+        <small>{{ review.created_at }}</small>
+
+    </div>
+
+{% empty %}
+
+    <p>No reviews yet. Be the first to review this product!</p>
+
+{% endfor %}
+
+</body>
+</html>

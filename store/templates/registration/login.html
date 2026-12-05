@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopZone Login</title>
+</head>
+<body>
+
+    <h1>Welcome Back to ShopZone</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account?</p>
+    <a href="/signup/">Create Account</a>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ShopZone - Checkout</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #e3e6e6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            background: #131921;
+            color: white;
+            padding: 18px 30px;
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #131921;
+            margin-top: 0;
+        }
+
+        .product {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .product img {
+            width: 110px;
+            height: 110px;
+            object-fit: contain;
+        }
+
+        .price {
+            color: #b12704;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        textarea {
+            height: 90px;
+        }
+
+        button {
+            width: 100%;
+            background: #ffd814;
+            border: none;
+            padding: 14px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #f7ca00;
+        }
+
+        .total {
+            color: #b12704;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .success {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            max-width: 650px;
+            margin: 50px auto;
+            border-radius: 10px;
+        }
+
+        .success a {
+            color: #007185;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">ShopZone</div>
+
+{% if success %}
+
+    <div class="success">
+        <h1 style="color:green;">
+            🎉 Order Placed Successfully!
+        </h1>
+
+        <p>Thank you for shopping with ShopZone.</p>
+
+        <a href="{% url 'home' %}">Continue Shopping</a>
+    </div>
+
+{% else %}
+
+<div class="container">
+
+    <div>
+
+        <div class="card">
+            <h2>Delivery Details</h2>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Full Name</label>
+                <input type="text" name="name" required>
+
+                <label>Mobile Number</label>
+                <input type="tel" name="phone"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       required>
+
+                <label>Delivery Address</label>
+                <textarea name="address" required></textarea>
+
+                <button type="submit">
+                    Place Order
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>Order Summary</h2>
+
+        {% for item in cart_items %}
+
+            <div class="product">
+
+                {% if item.product.image %}
+                    <img src="{{ item.product.image.url}}"
+                         alt="{{ item.product.name }}">
+                {% endif %}
+
+                <div>
+                    <h3>{{ item.product.name }}</h3>
+
+                    <p>Price: ₹{{ item.product.price }}</p>
+
+                    <p>Quantity: {{ item.quantity }}</p>
+
+                    <p class="price">
+                        Subtotal: ₹{{ item.subtotal }}
+                    </p>
+                </div>
+
+            </div>
+
+        {% empty %}
+            <p>Your cart is empty.</p>
+        {% endfor %}
+
+        <hr>
+
+        <p class="total">
+            Total: ₹{{ total }}
+        </p>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+</body>
+</html>
